@@ -15,9 +15,28 @@ export const socials = [
   { href: "https://medium.com/@onurataasar", label: "Medium", handle: "@onurataasar" },
 ];
 
+/** What Onur cares about, in his voice. He named the three topics himself. */
+export const interests = [
+  {
+    scene: "kite",
+    title: "Yeni fikirler",
+    text: "Yeni fikirler üretmeyi severim. Aklımdaki şeyi uzun uzun anlatmak yerine çalışan ilk halini yapar, tutup tutmadığına öyle bakarım.",
+  },
+  {
+    scene: "lighthouse",
+    title: "Otomasyonlar",
+    text: "Tekrar eden işler için otomasyonlar kurarım. İyi bir otomasyon deniz feneri gibidir: kimse başında beklemez, her gece yanar.",
+  },
+  {
+    scene: "cinema",
+    title: "Filmler",
+    text: "İş dışında filmlerle ilgilenirim. İyi bir film neyi göstermeyeceğini bilir. Aynısını yaptığım arayüzlerden de beklerim.",
+  },
+] as const;
+
 export const about = [
-  "2022'de Ledbim'e stajyer olarak girdim. İlk işim, otellerdeki servis araçlarını takip eden Beagle'dı. Aynı yılın sonundan beri ekipte frontend geliştirici olarak çalışıyorum.",
-  "Zamanımın çoğu React, Next.js ve TypeScript ile geçiyor: birden çok projede kullanılan component kütüphaneleri, karmaşık API entegrasyonları ve hızlı açılması gereken sayfalar. Backend ve tasarım ekipleriyle yan yana çalışmayı, bir özelliği baştan sona üstlenmeyi seviyorum.",
+  "Stajyer olarak başladığım ekipte bugün team lead'im. Frontend ile yola çıktım, artık backend de yapıyorum.",
+  "Eczanelerin ilaç alışverişinden otel transferlerine kadar, insanların işini her gün üzerinde yürüttüğü web uygulamalarında çalıştım. Bir özelliği baştan sona üstlenmeyi seviyorum.",
 ];
 
 export const skills = [
@@ -30,7 +49,7 @@ export const skills = [
 
 export const experiences = [
   {
-    role: "Frontend Developer",
+    role: "Frontend Developer, bugün Team Lead",
     company: "Ledbim",
     period: "Aralık 2022 – bugün",
     location: "Antalya",

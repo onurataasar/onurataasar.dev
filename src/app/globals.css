@@ -170,22 +170,36 @@
 }
 
 /* ── Hero ───────────────────────────────────────────────── */
-/* The copy has the open sky to itself; the view starts below it at every width. */
+/* Copy and view share the first screen: the view takes what is left below the copy, and
+   its bottom edge (the boat) always lands on the fold. */
 .hero {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   overflow: hidden;
   background: linear-gradient(var(--sky-top), var(--sky-low) 75%);
 }
-.hero-copy { position: relative; z-index: 1; padding-top: 7.5rem; }
-.hero-view { position: relative; height: max(20rem, 31.875vw); margin-top: 1rem; }
-.scene { display: block; width: 100%; height: 100%; overflow: visible; }
+.hero-copy { position: relative; z-index: 1; padding-top: clamp(5.25rem, 13svh, 8rem); }
+.hero-title { font-size: clamp(2.75rem, min(8vw, 11.5svh), 6.25rem); font-weight: 800; }
+.hero-view { position: relative; flex: 1 0 max(14rem, 25vw); margin-top: 1rem; }
+/* Short, wide windows: lower the mountains towards the waterline so the boat still fits. */
+@media (min-aspect-ratio: 7/4) {
+  .hero-view { flex-basis: 19.25vw; }
+  .ridge-far { translate: 0 110px; }
+  .ridge-mid { translate: 0 85px; }
+  .ridge-near { translate: 0 55px; }
+  .sun, .moon { translate: 130px 0; }
+  .clouds { translate: 90px 0; }
+}
+.scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
 .sea-far { stop-color: var(--sea-far); }
 .sea-near { stop-color: var(--sea-near); }
 .sun { fill: var(--sun); }
 .moon { fill: #f2f6ea; transform: translateY(420px); }
 .crater { fill: #d5ddd2; }
 .stars { fill: #ffffff; opacity: 0; }
-.dark .sun { transform: translateY(330px); }
+.dark .sun { transform: translateY(430px); }
 .dark .moon { transform: none; }
 .dark .stars { opacity: 0.85; }
 .ridge-far .land { fill: var(--far); }
@@ -224,11 +238,10 @@
 .stamen { fill: #fff3d6; }
 
 @media (max-width: 48rem) {
-  .hero-copy { padding-top: 6.5rem; }
   .bougainvillea { height: 78%; right: -12%; }
   /* The narrow crop hides the right side of the sky: rest the sun and moon on the ridge. */
-  .sun { transform: translate(-140px, 90px); }
-  .dark .moon { transform: translate(-150px, 165px); }
+  .sun { transform: translate(-140px, 110px); }
+  .dark .moon { transform: translate(-150px, 195px); }
   .clouds, .gulls { display: none; }
 }
 
@@ -241,6 +254,21 @@
   box-shadow: 0 0 0 1px var(--line);
 }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Vignettes: small scenes from the same coast ────────── */
+.vignette { display: block; width: 100%; border-radius: 1rem; }
+.vg-sky { fill: var(--sky-top); }
+.vg-far { fill: var(--far); }
+.vg-near { fill: var(--near); }
+.vg-sea { fill: var(--band); }
+.vg-night { fill: #0c2536; }
+.vg-night-land { fill: #081a26; }
+.vg-white { fill: #f6fbfc; }
+.vg-light { fill: #ffe3a1; }
+.vg-pink { fill: var(--bract-0); }
+.vg-rose { fill: var(--bract-2); }
+.vg-string { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.vg-beam { fill: #ffe3a1; opacity: 0.32; }
 
 /* ── Motion ─────────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
@@ -271,6 +299,10 @@
   .gulls path:nth-child(3) { animation-duration: 13s; }
   .dark .stars circle { animation: twinkle 3.5s ease-in-out infinite alternate; }
   .dark .shooting-star { animation: shoot 9s 3s ease-in infinite; stroke-dasharray: 60 400; }
+
+  .kite { animation: kite 5s ease-in-out infinite alternate; transform-origin: 90px 290px; }
+  .lighthouse-beam { animation: sweep 7s ease-in-out infinite alternate; transform-origin: 236px 104px; }
+  .projector-beam { animation: flicker 2.6s steps(6) infinite alternate; }
 
   .shot img { transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
   article:hover > .shot img, .shot:hover img { scale: 1.05; }
@@ -312,6 +344,9 @@
   9% { opacity: 0; stroke-dashoffset: -170; }
   100% { opacity: 0; stroke-dashoffset: -170; }
 }
+@keyframes kite { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+@keyframes sweep { from { transform: rotate(-16deg); } to { transform: rotate(13deg); } }
+@keyframes flicker { 40% { opacity: 0.24; } 60% { opacity: 0.36; } to { opacity: 0.28; } }
 @keyframes settle { from { transform: scale(1.18); } }
 @keyframes sink { to { transform: translateY(var(--sink)); } }
 

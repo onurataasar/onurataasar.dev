@@ -25,7 +25,7 @@ export function Scene() {
   return (
     <svg
       className="scene"
-      viewBox="0 330 1600 510"
+      viewBox="0 385 1600 430"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
     >
@@ -50,7 +50,7 @@ export function Scene() {
       </g>
       <g className="clouds">
         <path d="M1330 214a24 24 0 0 1 4-47 40 40 0 0 1 75-15 32 32 0 0 1 56 15 24 24 0 0 1 3 47z" />
-        <path d="M1010 222a17 17 0 0 1 3-33 28 28 0 0 1 52-10 22 22 0 0 1 39 11 16 16 0 0 1 2 32z" />
+        <path d="M1240 330a17 17 0 0 1 3-33 28 28 0 0 1 52-10 22 22 0 0 1 39 11 16 16 0 0 1 2 32z" />
       </g>
       <g className="gulls">
         <path d="M1010 300q14-16 26 0 12-16 26 0" />

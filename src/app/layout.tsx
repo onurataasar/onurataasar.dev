@@ -20,7 +20,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 const description =
-  "Antalya'da yaşayan frontend geliştirici Onur Ata Asar'ın projeleri, yazıları ve geliştirici notları.";
+  "Onur Ata Asar'ın fikirleri, kurduğu uygulamalar ve yazıları. Antalya'dan.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -44,8 +44,9 @@ Server components by default. Client components: `Navigation`, `ThemeToggle`, `T
 - The view over the Gulf of Antalya: day in the light theme, night in the dark one. `Scene.tsx` and `Bougainvillea.tsx` hold baked path data; all their colours are CSS variables in `globals.css`.
 - Colour tokens (`bg`, `ink`, `muted`, `line`, `soft`, `link`, `accent`, `band`) are defined in `:root` and `.dark`, exposed to Tailwind via `@theme inline`. Use `text-accent` etc., not raw hex values.
 - Motion is CSS only and lives in the Motion block of `globals.css`, inside `prefers-reduced-motion: no-preference`. Scroll effects use `animation-timeline` behind `@supports`; content must be visible without them.
-- The hero copy sits above the scene, never on top of the mountains.
-- Project screens in `src/assets/projects/` (3:2) come from the products' public pages.
+- The hero fills exactly the first screen: copy on top, scene in the remaining height, boat always visible. Check at 1366x650 and 390x664 after any change.
+- Onur's voice and interests (ideas, automations, films) lead the home page; own projects (`ideas`) come before team work (`projects`). Keep Ledbim in the background: name it on the CV only.
+- Project screens in `src/assets/projects/` (3:2) are real web or desktop screens. No mobile screens; Onur doesn't build mobile apps.
 - Dark mode is class based (`next-themes`), follows the system until toggled.
 - Schibsted Grotesk for text, JetBrains Mono for code only. Keep the `latin-ext` subset: it carries ğ, ş, ı, İ.
 - `public/og.png` is a screenshot of the hero; retake it if the scene changes.

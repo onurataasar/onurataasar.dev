@@ -2,9 +2,9 @@ import type { StaticImageData } from "next/image";
 import beagle from "@/assets/projects/beagle.webp";
 import crystalAligner from "@/assets/projects/crystal-aligner.webp";
 import farmaborsa from "@/assets/projects/farmaborsa.webp";
-import ledbim from "@/assets/projects/ledbim.webp";
+import inkdash from "@/assets/projects/inkdash.webp";
 import lokman from "@/assets/projects/lokman.webp";
-import ordek from "@/assets/projects/ordek.webp";
+import lyricsguessr from "@/assets/projects/lyricsguessr.webp";
 
 export interface Project {
   title: string;
@@ -12,11 +12,50 @@ export interface Project {
   summary: string;
   tech: string[];
   bullets: string[];
-  /** Screens from the product's own public pages. */
+  /** Web or desktop screens only; Onur doesn't build mobile apps. */
   image?: { src: StaticImageData; alt: string };
   link?: { href: string; label: string };
 }
 
+/** Onur's own ideas, built outside work. */
+export const ideas: Project[] = [
+  {
+    title: "Inkdash",
+    kind: "Hızlı okuma için e-kitap okuyucu",
+    summary:
+      "Gözün satırlarda gezinmiyor, kelimeler sana geliyor. EPUB, PDF ve TXT kitapları tek noktada, dakikada 100 ile 1000 kelime arasında bir hızla okutan masaüstü uygulaması.",
+    tech: ["TypeScript", "React", "Electron"],
+    bullets: [
+      "Zor cümlelerde yavaşlıyor, kolaylarda hızlanıyor; ortalama hız senin seçtiğin yerde kalıyor.",
+      "İstediğin an normal sayfa görünümüne geçip kaldığın kelimeden devam edebiliyorsun.",
+      "Kitapların ve okuma geçmişin bilgisayarında kalıyor. Hesap açmak gerekmiyor.",
+      "Oyun koluyla da okunuyor: tetiğe ne kadar basarsan kelimeler o kadar hızlı geliyor.",
+    ],
+    image: { src: inkdash, alt: "Inkdash'te Alice Harikalar Diyarında: büyük puntoyla tek kelime, altında metindeki yeri" },
+    link: { href: "https://github.com/onurataasar/inkdash", label: "GitHub'da Inkdash" },
+  },
+  {
+    title: "LyricsGuessr",
+    kind: "Şarkı sözü tahmin oyunu",
+    summary:
+      "Şarkının sözünü hatırla, devamını yaz. 90'lar Türkçe pop'tan Anadolu rock'a uzanan listeler ve herkes için aynı olan günün şarkısı var.",
+    tech: ["TypeScript"],
+    bullets: ["Her turda sözün yalnızca kısa bir parçası görünüyor, devamını hafızandan tamamlıyorsun."],
+    image: { src: lyricsguessr, alt: "LyricsGuessr'ın şarkı arama alanı, günün şarkısı ve çalma listeleri" },
+    link: { href: "https://lyricsguessr.vercel.app", label: "lyricsguessr.vercel.app" },
+  },
+  {
+    title: "x-hide-verified-replies",
+    kind: "Chrome eklentisi",
+    summary:
+      "X'te bir gönderinin altındaki onaylı hesap yanıtlarını gizliyor, geriye gerçek sohbet kalıyor.",
+    tech: ["JavaScript"],
+    bullets: [],
+    link: { href: "https://github.com/onurataasar/x-hide-verified-replies", label: "GitHub'da eklenti" },
+  },
+];
+
+/** Team work. Ledbim stays in the background here; it belongs on the CV. */
 export const projects: Project[] = [
   {
     title: "Farmaborsa",
@@ -30,7 +69,7 @@ export const projects: Project[] = [
       "REST API'leri entegre ettim; fiyat, teklif ve stok durumuna bağlı karmaşık state'i yönettim.",
       "Performans ve bakım kolaylığını gözeten, ölçeklenebilir bir frontend mimarisi kurdum.",
     ],
-    image: { src: farmaborsa, alt: "FarmaB'de bir ürünün fiyata göre sıralanmış teklifleri" },
+    image: { src: farmaborsa, alt: "FarmaB web sitesinin açılış ekranı" },
     link: { href: "https://farmaborsa.com", label: "farmaborsa.com" },
   },
   {
@@ -43,8 +82,6 @@ export const projects: Project[] = [
       "API sözleşmelerini ve veri modellerini backend geliştiricilerle birlikte tanımladım.",
       "Frontend mimari kalıplarını izleyerek kodun bakımını kolay tuttum.",
     ],
-    image: { src: ordek, alt: "Ördek mobil uygulamasında ilan detayı, şoför ve araç seçimi" },
-    link: { href: "https://www.ledbim.com/project/ordek", label: "Ledbim'de Ördek" },
   },
   {
     title: "Lokman E-Ticaret",
@@ -76,16 +113,6 @@ export const projects: Project[] = [
     tech: ["React", "Redux", "Axios"],
     bullets: ["REST API'leri Axios ile entegre ettim, global state'i Redux ile yönettim."],
     image: { src: beagle, alt: "Beagle panelinde harita ve seçili aracın detayları" },
-    link: { href: "https://www.ledbim.com/project/beagle", label: "Ledbim'de Beagle" },
-  },
-  {
-    title: "Ledbim",
-    kind: "Kurumsal site",
-    summary: "Çalıştığım şirketin tanıtım sayfasını tasarladım ve geliştirdim.",
-    tech: ["React", "Next.js", "TypeScript"],
-    bullets: [],
-    image: { src: ledbim, alt: "Ledbim sitesinin açılış ekranı" },
-    link: { href: "https://www.ledbim.com", label: "ledbim.com" },
   },
   {
     title: "Fundervest",

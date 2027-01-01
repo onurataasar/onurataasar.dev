@@ -20,7 +20,7 @@ export default function CVPage() {
     <div className="wrap pt-10 pb-24">
       <h1 className="text-5xl sm:text-6xl">Özgeçmiş</h1>
       <p className="mt-5 max-w-2xl text-xl text-muted">
-        Frontend geliştirici, bilgisayar mühendisi. Antalya.
+        Team lead, frontend ve backend geliştirici. Antalya.
       </p>
       <a href="/Onur-Ata-Asar-CV.pdf" target="_blank" rel="noopener noreferrer" className="button button-solid mt-8 mb-14">
         PDF olarak aç (İngilizce)
