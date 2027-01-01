@@ -1,48 +1,36 @@
-import { getContentList } from "@/lib/mdx";
-import { getMediumPosts } from "@/lib/medium";
-import { BlogCard } from "@/components/BlogCard";
-import {
-  PageTransition,
-  StaggerContainer,
-  StaggerItem,
-  FadeIn,
-} from "@/components/motion";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PostList } from "@/components/PostList";
+import { getPosts } from "@/lib/writing";
+
+export const metadata: Metadata = {
+  title: "Yazılar",
+  description: "Yazılım geliştirme üzerine yazılar: mimari, DDD, Next.js ve araçlar.",
+};
 
 export default async function BlogPage() {
-  const [posts, mediumPosts] = await Promise.all([
-    getContentList("blog"),
-    getMediumPosts(),
-  ]);
-
-  const localPosts = posts.map((post) => ({
-    type: "local" as const,
-    ...post,
-    date: post.date,
-  }));
-
-  const externalPosts = mediumPosts.map((post) => ({
-    type: "medium" as const,
-    title: post.title,
-    description: post.description,
-    date: post.pubDate,
-    link: post.link,
-    thumbnail: post.thumbnail,
-    categories: post.categories,
-  }));
-
+  const posts = await getPosts();
   return (
-    <PageTransition className="space-y-4 sm:space-y-8">
-      <FadeIn>
-        <h1 className="text-4xl font-bold">Blog</h1>
-      </FadeIn>
-
-      <StaggerContainer className="grid grid-cols-1 gap-6" delay={0.2}>
-        {[...externalPosts, ...localPosts].map((post) => (
-          <StaggerItem key={post.type === "local" ? post.slug : post.link}>
-            <BlogCard post={post} />
-          </StaggerItem>
-        ))}
-      </StaggerContainer>
-    </PageTransition>
+    <div className="wrap pt-10 pb-24">
+      <h1 className="text-5xl sm:text-6xl">Yazılar</h1>
+      <p className="mt-5 mb-12 max-w-2xl text-xl text-muted">
+        Yazılım geliştirirken öğrendiklerim. Daha kısa olanlar{" "}
+        <Link href="/notes" className="text-link">
+          notlarda
+        </Link>
+        .
+      </p>
+      {posts.length > 0 ? (
+        <PostList items={posts} />
+      ) : (
+        <p>
+          Yazılar şu an yüklenemedi. Hepsi{" "}
+          <a href="https://medium.com/@onurataasar" target="_blank" rel="noopener noreferrer" className="text-link">
+            Medium profilimde
+          </a>
+          .
+        </p>
+      )}
+    </div>
   );
 }

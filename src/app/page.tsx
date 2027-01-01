@@ -1,180 +1,185 @@
-"use client";
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/motion";
-import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
+import { Bougainvillea } from "@/components/Bougainvillea";
+import { PostList } from "@/components/PostList";
+import { ProjectShot } from "@/components/ProjectShot";
+import { Scene } from "@/components/Scene";
+import { Vignette } from "@/components/Vignette";
+import { channels } from "@/lib/channels";
+import { ideas, projects } from "@/lib/projects";
+import { about, EMAIL, interests, socials } from "@/lib/site";
+import { getLatest } from "@/lib/writing";
 
-const socials = [
-  { href: "https://github.com/onurataasar", icon: FaGithub, label: "GitHub" },
-  {
-    href: "https://www.linkedin.com/in/onur-ata-asar/",
-    icon: FaLinkedin,
-    label: "LinkedIn",
-  },
-  {
-    href: "https://medium.com/@onurataasar",
-    icon: FaMedium,
-    label: "Medium",
-  },
-  {
-    href: "mailto:onurataasar@gmail.com",
-    icon: HiOutlineMail,
-    label: "Email",
-  },
-];
+export default async function Home() {
+  const latest = await getLatest(4);
+  const work = projects.filter((p) => p.image).slice(0, 3);
 
-const skillCategories = [
-  {
-    label: "Frontend",
-    skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS"],
-  },
-  {
-    label: "State & Data",
-    skills: ["Redux Toolkit", "Context API", "React Query", "Axios", "REST APIs"],
-  },
-  {
-    label: "Styling",
-    skills: ["Tailwind CSS", "Styled Components", "Sass", "Framer Motion", "Material UI"],
-  },
-  {
-    label: "Testing & DevOps",
-    skills: ["Playwright", "Jest", "Azure Pipelines", "Sentry", "Vercel"],
-  },
-  {
-    label: "Tools",
-    skills: ["Git", "GitHub", "ESLint", "Prettier", "Figma"],
-  },
-];
-
-export default function Home() {
   return (
-    <div className="flex-1 flex flex-col gap-12 sm:gap-16 py-12 sm:py-20">
-      {/* Hero Section */}
-      <section className="space-y-6 max-w-2xl">
-        <FadeIn delay={0}>
-          <p className="text-sm font-medium tracking-widest uppercase text-violet-500 dark:text-violet-400">
-            Selam, ben
+    <>
+      <section className="hero">
+        <div className="wrap hero-copy">
+          <h1 className="hero-title">Merhaba, ben Onur.</h1>
+          <p className="mt-4 max-w-[40rem] text-xl font-medium sm:text-2xl sm:leading-normal">
+            Aklıma takılan fikirleri çalışan uygulamalara dönüştürüyorum. Antalya&apos;da
+            yaşıyor, bir yazılım ekibine liderlik ediyorum.
           </p>
-        </FadeIn>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#neyle-ugrasiyorum" className="button button-solid">
+              Fikirlerim
+            </a>
+            <a href={`mailto:${EMAIL}`} className="button button-outline">
+              E-posta gönder
+            </a>
+          </div>
+        </div>
+        <div className="hero-view">
+          <Scene />
+          <Bougainvillea />
+        </div>
+      </section>
 
-        <FadeIn delay={0.1}>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
-            Onur Ata <span className="gradient-text">Asar</span>
-          </h1>
-        </FadeIn>
+      <section id="neyle-ugrasiyorum" className="wrap py-20 sm:py-28">
+        <h2 className="reveal max-w-[18ch] text-[clamp(2.25rem,5.5vw,4.25rem)]">
+          Bir fikrin en güzel hali, çalışan halidir.
+        </h2>
+        <div className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-3">
+          {interests.map((i) => (
+            <div key={i.title} className="reveal">
+              <Vignette scene={i.scene} />
+              <h3 className="mt-6 text-2xl sm:text-3xl">{i.title}</h3>
+              <p className="mt-3 text-lg text-muted">{i.text}</p>
+              {i.scene === "cinema" && (
+                <Link href="/filmler" className="text-link mt-3 inline-block">
+                  Ne izliyorum?
+                </Link>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <FadeIn delay={0.2}>
-          <p className="text-xl sm:text-2xl text-zinc-600 dark:text-zinc-400 font-light">
-            Software Developer
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={0.3}>
-          <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-lg">
-            Yazılım geliştirme üzerine düşüncelerimi, öğrendiklerimi ve
-            deneyimlerimi paylaşıyorum.{" "}
-            <Link
-              href="/blog"
-              className="text-violet-500 dark:text-violet-400 hover:text-violet-600 dark:hover:text-violet-300 underline underline-offset-4 decoration-violet-500/30 hover:decoration-violet-500 transition-colors"
-            >
-              Bloglara
-            </Link>
-            ,{" "}
-            <Link
-              href="/notes"
-              className="text-violet-500 dark:text-violet-400 hover:text-violet-600 dark:hover:text-violet-300 underline underline-offset-4 decoration-violet-500/30 hover:decoration-violet-500 transition-colors"
-            >
-              dev notlarıma
-            </Link>{" "}
-            ve{" "}
-            <Link
-              href="/projects"
-              className="text-violet-500 dark:text-violet-400 hover:text-violet-600 dark:hover:text-violet-300 underline underline-offset-4 decoration-violet-500/30 hover:decoration-violet-500 transition-colors"
-            >
-              projelerime
-            </Link>{" "}
-            göz at.
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={0.4}>
-          <div className="flex items-center gap-4 pt-2">
-            {socials.map((social) => (
-              <motion.a
-                key={social.label}
-                href={social.href}
-                target={
-                  social.href.startsWith("mailto") ? undefined : "_blank"
-                }
-                rel={
-                  social.href.startsWith("mailto")
-                    ? undefined
-                    : "noopener noreferrer"
-                }
-                className="p-2 rounded-lg text-zinc-500 hover:text-violet-500 dark:text-zinc-400 dark:hover:text-violet-400 hover:bg-violet-50 dark:hover:bg-violet-500/10 transition-colors"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                aria-label={social.label}
+      <section className="bg-soft py-20 sm:py-28">
+        <div className="wrap">
+          <h2 className="reveal text-4xl sm:text-5xl">Kendi fikirlerim</h2>
+          {ideas
+            .filter((p) => p.image)
+            .map((p) => (
+              <article
+                key={p.title}
+                className="reveal mt-12 grid items-center gap-8 lg:grid-cols-[3fr_2fr] lg:gap-14 lg:even:grid-cols-[2fr_3fr] lg:even:[&>.shot]:order-last"
               >
-                <social.icon size={22} />
-              </motion.a>
+                <ProjectShot image={p.image!} sizes="(min-width: 64rem) 44rem, 92vw" />
+                <div>
+                  <h3 className="text-3xl sm:text-4xl">{p.title}</h3>
+                  <p className="mt-2 font-semibold text-accent">{p.kind}</p>
+                  <p className="mt-4 text-lg">{p.summary}</p>
+                  <a href={p.link!.href} target="_blank" rel="noopener noreferrer" className="text-link mt-5 inline-block">
+                    {p.link!.label}
+                  </a>
+                </div>
+              </article>
+            ))}
+        </div>
+      </section>
+
+      <section className="wrap py-20 sm:py-28">
+        <div className="reveal max-w-3xl">
+          <h2 className="text-4xl sm:text-5xl">YouTube&apos;da iplik sökülüyor</h2>
+          <p className="mt-5 text-lg text-muted">
+            İki kanalda kısa animasyonlar yapıyorum. Biri örgüden, öbürü nakıştan.
+          </p>
+        </div>
+        <div className="mt-14 grid gap-x-14 gap-y-16 lg:grid-cols-2">
+          {channels.map((c) => (
+            <article key={c.name} className="channel reveal">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                {c.shorts.map((s) => (
+                  <a
+                    key={s.id}
+                    href={`https://www.youtube.com/shorts/${s.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="short"
+                  >
+                    <Image src={s.image} alt={s.title} sizes="(min-width: 64rem) 12rem, 30vw" placeholder="blur" />
+                  </a>
+                ))}
+              </div>
+              <h3 className="mt-7 text-2xl sm:text-3xl">{c.name}</h3>
+              <p className="mt-2 text-lg text-muted">{c.text}</p>
+              <a href={c.href} target="_blank" rel="noopener noreferrer" className="text-link mt-4 inline-block">
+                {c.handle}
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-soft py-20 sm:py-28">
+        <div className="wrap">
+          <div className="reveal grid gap-x-20 gap-y-6 lg:grid-cols-2">
+            <h2 className="text-4xl sm:text-5xl">Ekiple yaptıklarım</h2>
+            <div className="space-y-5 text-lg">
+              {about.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+          </div>
+          <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-3">
+            {work.map((p) => (
+              <article key={p.title} className="reveal">
+                <ProjectShot image={p.image!} sizes="(min-width: 48rem) 24rem, 92vw" />
+                <h3 className="mt-5 text-2xl">{p.title}</h3>
+                <p className="mt-1 text-muted">{p.kind}</p>
+              </article>
             ))}
           </div>
-        </FadeIn>
-
-        <FadeIn delay={0.5}>
-          <div className="w-24 h-1 rounded-full gradient-bg opacity-60" />
-        </FadeIn>
-      </section>
-
-      {/* Profile Section */}
-      <FadeIn delay={0.6}>
-        <section className="relative overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-800/50 backdrop-blur-sm p-6">
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-500 to-transparent opacity-60" />
-          <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Experienced Frontend Developer specializing in React, Next.js, and
-            TypeScript, with a strong background in developing and maintaining
-            production-level web applications. I focus on building scalable
-            component systems, integrating complex APIs, and delivering
-            performant user experiences. I take full ownership of frontend
-            features and thrive in close collaboration with backend and design
-            teams in Agile environments, always prioritizing code quality and
-            long-term maintainability.
+          <p className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+            <Link href="/projects" className="text-link">
+              Tüm projeler
+            </Link>
+            <Link href="/cv" className="text-link">
+              Özgeçmişim
+            </Link>
           </p>
-        </section>
-      </FadeIn>
-
-      {/* Skills Section */}
-      <section className="space-y-6">
-        <FadeIn delay={0.7}>
-          <h2 className="text-2xl font-bold">
-            Technical <span className="gradient-text">Skills</span>
-          </h2>
-        </FadeIn>
-
-        <StaggerContainer className="space-y-4" delay={0.8} staggerDelay={0.1}>
-          {skillCategories.map((category) => (
-            <StaggerItem key={category.label}>
-              <div className="space-y-2">
-                <h3 className="text-sm font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                  {category.label}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1 text-sm rounded-full border border-zinc-200 dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-300 hover:border-violet-300 dark:hover:border-violet-700 hover:text-violet-600 dark:hover:text-violet-400 transition-colors"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+        </div>
       </section>
-    </div>
+
+      <section className="wrap py-20 sm:py-28">
+        <h2 className="reveal mb-10 text-4xl sm:text-5xl">Son yazılar</h2>
+        <PostList items={latest} as="h3" />
+        <p className="mt-8 flex gap-8">
+          <Link href="/blog" className="text-link">
+            Tüm yazılar
+          </Link>
+          <Link href="/notes" className="text-link">
+            Tüm notlar
+          </Link>
+        </p>
+      </section>
+
+      <section className="bg-band text-band-ink">
+        <div className="wrap reveal py-20 sm:py-28">
+          <h2 className="text-4xl sm:text-5xl">Bir fikrin mi var? Konuşalım.</h2>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="mt-8 inline-block text-[clamp(1.35rem,5vw,3rem)] font-semibold tracking-tight underline decoration-2 underline-offset-[0.2em] hover:text-band-muted"
+          >
+            {EMAIL}
+          </a>
+          <p className="mt-6 text-band-muted">
+            {socials.map((s, i) => (
+              <span key={s.label}>
+                {i > 0 && (i === socials.length - 1 ? " ve " : ", ")}
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-band-ink">
+                  {s.label}
+                </a>
+              </span>
+            ))}{" "}
+            üzerinden de ulaşabilirsin.
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

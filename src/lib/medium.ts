@@ -63,3 +63,10 @@ export async function getMediumPosts(): Promise<MediumPost[]> {
     return [];
   }
 }
+
+/** Slug used by /blog/medium/[slug]. */
+export function mediumSlug(link: string): string {
+  return (link.split("/").pop() ?? "")
+    .replace(/[^a-zA-Z0-9-]/g, "-")
+    .toLowerCase();
+}

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { parseDate } from "./date";
 
 type ContentType = "blog" | "notes";
 
@@ -16,6 +17,8 @@ export async function getContentList(
   type: ContentType
 ): Promise<ContentMeta[]> {
   const contentDir = path.join(process.cwd(), "content", type);
+  // Git does not keep empty folders, so a section without posts has none.
+  if (!fs.existsSync(contentDir)) return [];
   const files = fs.readdirSync(contentDir);
 
   const contents = files
@@ -29,7 +32,7 @@ export async function getContentList(
         isLocal: !source.includes("medium.com"),
       } as ContentMeta;
     })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .sort((a, b) => parseDate(b.date).getTime() - parseDate(a.date).getTime());
 
   return contents;
 }

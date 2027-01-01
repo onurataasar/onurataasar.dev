@@ -1,44 +1,43 @@
 ---
-title: Useful Git Commands
+title: Sık Kullandığım Git Komutları
 date: "03.03.2025"
-description: A collection of Git commands I frequently use
+description: Günlük işte ve geçmişi toparlarken en çok kullandığım Git komutları
 ---
 
-# Useful Git Commands
+# Sık Kullandığım Git Komutları
 
-Here's a collection of Git commands I find myself using frequently.
-
-## Daily Commands
+## Günlük komutlar
 
 ```bash
-# View status
+# Durumu gör
 git status
 
-# Create and switch to new branch
+# Yeni dal oluştur ve ona geç
 git checkout -b feature/new-branch
 
-# Stage all changes
+# Tüm değişiklikleri ekle
 git add .
 
-# Commit with message
+# Mesajla commit at
 git commit -m "feat: add new feature"
 ```
 
-## Advanced Commands
+## İleri komutlar
 
 ```bash
-# Interactive rebase
+# Son 3 commit'i düzenle
 git rebase -i HEAD~3
 
-# Force push safely
+# Güvenli force push
 git push --force-with-lease
 
-# Clean untracked files
+# Takip edilmeyen dosya ve klasörleri sil
 git clean -fd
 ```
 
-## Tips
+## İpuçları
 
-1. Always use `--force-with-lease` instead of `--force`
-2. Use conventional commit messages
-3. Keep commits atomic and focused
+1. `--force` yerine her zaman `--force-with-lease` kullan. Uzaktaki dalda senin görmediğin bir commit varsa push'u reddeder.
+2. Conventional commit mesajları yaz.
+3. Commit'leri küçük ve tek konulu tut.
+4. `git clean -fd` silmeden önce sormaz. Önce `git clean -nd` ile nelerin silineceğine bak.
