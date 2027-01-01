@@ -8,7 +8,7 @@ Personal blog and developer notes site for Onur Ata Asar. Built with Next.js 15 
 
 ## Commands
 
-- `npm run dev` — Start dev server (uses Turbopack)
+- `npm run dev` — Start dev server
 - `npm run build` — Production build
 - `npm run start` — Start production server
 - `npm run lint` — Run ESLint
@@ -23,38 +23,31 @@ No test framework is configured.
 - `/blog` — Blog listing combining local MDX posts and Medium RSS feed posts
 - `/blog/local/[slug]` — Local blog post (from `content/blog/*.mdx`)
 - `/blog/medium/[slug]` — Medium blog post (fetched via RSS, HTML sanitized with DOMPurify)
+- `/projects`, `/cv`, `/iletisim` — Projects, CV and contact; their content lives in `src/lib/projects.ts` and `src/lib/site.ts`
 - `/notes` — Developer notes listing
 - `/notes/[slug]` — Individual note (from `content/notes/*.mdx`)
 
 ### Content System
 
-Content lives in `content/blog/` and `content/notes/` as `.mdx` files with YAML frontmatter (title, date, description). The `src/lib/mdx.ts` module reads files from disk with `fs.readFileSync` and parses frontmatter with `gray-matter`.
+Content lives in `content/blog/` and `content/notes/` as `.mdx` files with YAML frontmatter (title, date, description), read by `src/lib/mdx.ts` and rendered as markdown by `src/lib/markdown.ts` (`marked` + `highlight.js`). JSX in these files is not evaluated. The leading H1 is dropped because the page header shows the title.
 
-Blog posts also pull from Medium RSS feed (`https://medium.com/feed/@onurataasar`) via `src/lib/medium.ts`, cached for 1 hour using Next.js fetch revalidation.
+Medium posts come from the RSS feed via `src/lib/medium.ts` (cached 1 hour). `src/lib/writing.ts` merges both sources for the lists. A failed feed yields no Medium posts; it never breaks the page.
 
-Markdown rendering uses `marked` + `marked-highlight` + `highlight.js` with `dangerouslySetInnerHTML`. Note: there is also an unused `src/components/mdx-content.tsx` component using `next-mdx-remote/rsc` with `rehype-pretty-code`/`shiki`.
+Dates: blog uses `"YYYY-MM-DD"`, notes use `"DD.MM.YYYY"`. Always go through `src/lib/date.ts`; `new Date()` reads the notes format wrong.
 
-### Component Patterns
+### Components
 
-- Almost everything is a server component. Only `Navigation.tsx` and `error.tsx` boundaries use `"use client"`.
-- Each blog detail route has its own `error.tsx` (error boundary) and `loading.tsx` (skeleton).
-- Blog detail routes implement `generateMetadata()` for SEO.
-- Medium post route uses `generateStaticParams()` for static generation.
+Server components by default. Client components: `Navigation`, `ThemeToggle`, `ThemeProvider`, `CopyEmail`, `ErrorMessage`.
 
-### Styling
+### Design
 
-- Tailwind CSS v4 with `@import "tailwindcss"` syntax and `@theme` directive in `globals.css`
-- Dark mode via `prefers-color-scheme: dark` (system preference, no toggle)
-- Typography plugin (`@tailwindcss/typography`) with `prose-zinc` / `dark:prose-invert`
-- Code highlighting via `highlight.js/styles/github.css` (imported globally)
-- Inter font via `next/font/google`
+- The view over the Gulf of Antalya: day in the light theme, night in the dark one. `Scene.tsx` and `Bougainvillea.tsx` hold baked path data; all their colours are CSS variables in `globals.css`.
+- Colour tokens (`bg`, `ink`, `muted`, `line`, `soft`, `link`, `accent`, `band`) are defined in `:root` and `.dark`, exposed to Tailwind via `@theme inline`. Use `text-accent` etc., not raw hex values.
+- Dark mode is class based (`next-themes`), follows the system until toggled.
+- Schibsted Grotesk for text, JetBrains Mono for code only. Keep the `latin-ext` subset: it carries ğ, ş, ı, İ.
+- `public/og.png` is a screenshot of the hero; retake it if the scene changes.
+- UI copy is Turkish. Don't add project metrics that Onur hasn't confirmed.
 
 ### Path Alias
 
 `@/*` maps to `./src/*` (tsconfig path alias).
-
-## Known Issues
-
-- Two Next.js config files exist (`next.config.ts` and `next.config.mjs`). The `.ts` file is active but lacks `cdn-images-1.medium.com` in remote image patterns and `pageExtensions` that the `.mjs` file has.
-- Frontmatter date format is inconsistent: blog uses `"YYYY-MM-DD"`, notes use `"DD.MM.YYYY"`.
-- Root layout sets `<html lang="en">` but site content is in Turkish.

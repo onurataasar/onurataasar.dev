@@ -1,41 +1,35 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
-import "./globals.css";
-import { Navigation } from "@/components/Navigation";
-import { FooterConditional } from "@/components/FooterConditional";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { Footer } from "@/components/Footer";
+import { Navigation } from "@/components/Navigation";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SITE_URL } from "@/lib/site";
+import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+// latin-ext carries ğ, ş, ı and İ.
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-schibsted",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains-mono",
-  weight: ["400", "500", "600"],
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-jetbrains",
+  preload: false,
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-newsreader",
-  style: ["normal", "italic"],
-  weight: ["400", "500"],
-});
+const description =
+  "Antalya'da yaşayan frontend geliştirici Onur Ata Asar'ın projeleri, yazıları ve geliştirici notları.";
 
 export const metadata: Metadata = {
-  title: "Onur Ata Asar - Kişisel Notlar ve Blog",
-  description: "Kişisel notlar ve blog",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Onur Ata Asar", template: "%s | Onur Ata Asar" },
+  description,
   openGraph: {
-    title: "Onur Ata Asar",
-    description: "Kişisel notlar ve blog",
-    url: "https://onurataasar.vercel.app",
-    images: ["/onur_ata_asar_card_v2.png"],
+    siteName: "Onur Ata Asar",
+    locale: "tr_TR",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
     type: "website",
   },
   twitter: {
@@ -45,25 +39,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable} min-h-screen relative overflow-x-hidden`}
-        style={{ fontFamily: "var(--font-inter), sans-serif" }}
-      >
+      <body className={`${schibsted.variable} ${jetbrains.variable} flex min-h-svh flex-col overflow-x-clip font-sans antialiased`}>
         <ThemeProvider>
+          <a href="#icerik" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-bg focus:p-4">
+            İçeriğe geç
+          </a>
           <Navigation />
-          <main className="flex-1">
+          <main id="icerik" className="flex-1">
             {children}
           </main>
-          <FooterConditional />
-          <Analytics />
+          <Footer />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { parseDate } from "./date";
 
 type ContentType = "blog" | "notes";
 
@@ -29,7 +30,7 @@ export async function getContentList(
         isLocal: !source.includes("medium.com"),
       } as ContentMeta;
     })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .sort((a, b) => parseDate(b.date).getTime() - parseDate(a.date).getTime());
 
   return contents;
 }

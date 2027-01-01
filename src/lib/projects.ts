@@ -1,72 +1,72 @@
-export const projects = [
+export type ArtName = "offers" | "route" | "shelf";
+
+export interface Project {
+  title: string;
+  kind: string;
+  summary: string;
+  tech: string[];
+  bullets: string[];
+  art?: ArtName;
+}
+
+export const projects: Project[] = [
   {
     title: "Farmaborsa",
-    color: "#FF6B35",
-    subtitle: "B2B E-Commerce Marketplace for Pharmacies",
-    description: "Web Application",
+    kind: "Eczaneler için B2B pazar yeri",
+    summary:
+      "Eczanelerin aynı ürünü farklı fiyatlarla sunarak rekabet ettiği pazar yeri. Frontend'in tamamını geliştirdim.",
     tech: ["Next.js", "TypeScript"],
     bullets: [
-      "Developed the entire frontend of a B2B e-commerce platform where pharmacies compete by offering the same products at different prices.",
-      "Built dynamic product listing and comparison screens allowing users to evaluate multiple offers for a single product.",
-      "Implemented price-driven UI flows reflecting a competitive, marketplace-like structure rather than a fixed-price catalog.",
-      "Integrated REST APIs and handled complex state related to pricing, offers, and product availability.",
-      "Focused on performance, maintainability, and scalable frontend architecture using Next.js and TypeScript.",
+      "Bir ürüne verilen birden çok teklifi değerlendirmeyi sağlayan dinamik listeleme ve karşılaştırma ekranlarını kurdum.",
+      "Sabit fiyatlı katalog yerine rekabetçi pazar yeri yapısını yansıtan, fiyat odaklı akışlar geliştirdim.",
+      "REST API'leri entegre ettim; fiyat, teklif ve stok durumuna bağlı karmaşık state'i yönettim.",
+      "Performans ve bakım kolaylığını gözeten, ölçeklenebilir bir frontend mimarisi kurdum.",
     ],
-  },
-  {
-    title: "Lokman E-Commerce",
-    color: "#D946EF",
-    subtitle: "B2B Platform for Pharmacies",
-    description: "Web Application",
-    tech: ["React", "Next.js", "TypeScript"],
-    bullets: [
-      "Collaborated with backend teams to align frontend requirements with business rules specific to pharmacy workflows.",
-      "Handled edge cases such as stock changes, pricing updates, and order validation on the frontend layer.",
-    ],
+    art: "offers",
   },
   {
     title: "Ördek Panel",
-    color: "#F59E0B",
-    subtitle: "VIP Vehicle Transfer Platform",
-    description: "Admin Panel & Web Application",
+    kind: "VIP araç transfer platformu",
+    summary:
+      "Yönetim paneli ve web uygulaması. İlk kurulumdan production'a kadar frontend'in sorumluluğunu üstlendim.",
     tech: ["React", "Next.js", "TypeScript"],
     bullets: [
-      "Took ownership of frontend development from initial setup to production deployment.",
-      "Collaborated with backend developers to define API contracts and data models.",
-      "Ensured maintainable code structure by following best practices and frontend architecture patterns.",
+      "API sözleşmelerini ve veri modellerini backend geliştiricilerle birlikte tanımladım.",
+      "Frontend mimari kalıplarını izleyerek kodun bakımını kolay tuttum.",
     ],
+    art: "route",
   },
-
   {
-    title: "Ledbim",
-    color: "#181E36",
-    subtitle: "Landing Page",
-    description: "Landing Page",
+    title: "Lokman E-Ticaret",
+    kind: "Eczaneler için B2B e-ticaret",
+    summary:
+      "Eczanelerin iş akışına özel kuralları olan B2B alışveriş platformu.",
     tech: ["React", "Next.js", "TypeScript"],
     bullets: [
-      "Designed and implemented a production ready landing page for our company.",
+      "Frontend gereksinimlerini, eczane iş akışlarına özgü kurallarla backend ekibiyle birlikte uyumlu hale getirdim.",
+      "Stok değişimi, fiyat güncellemesi ve sipariş doğrulama gibi uç durumları frontend katmanında ele aldım.",
     ],
+    art: "shelf",
   },
   {
     title: "Fundervest",
-    color: "#86EFAC",
-    subtitle: "Startup Investment Platform",
-    description: "Web Application",
+    kind: "Girişim yatırım platformu",
+    summary: "Yatırımcıların yeni kurulan girişimleri takip ettiği web uygulaması.",
     tech: ["React", "Next.js", "TypeScript"],
-    bullets: [
-      "Designed and implemented a production ready web application for investors to track new established startups.",
-      "Integrated REST APIs using Axios and managed global state with Redux.",
-    ],
+    bullets: ["Axios ile REST API entegrasyonu yaptım, global state'i Redux ile yönettim."],
   },
   {
     title: "Crystal Aligner",
-    color: "#fefefe",
-    subtitle: "Dental Aligner Tracking System",
-    description: "Admin Panel & Web Application",
+    kind: "Şeffaf plak takip sistemi",
+    summary: "Diş plaklarının takibi için yönetim paneli ve web uygulaması.",
     tech: ["React", "Next.js", "TypeScript"],
-    bullets: [
-      "Designed and implemented a production ready admin panel and web application for tracking dental aligners.",
-      "Integrated REST APIs using Axios and managed global state with Redux.",
-    ],
+    bullets: ["Axios ile REST API entegrasyonu yaptım, global state'i Redux ile yönettim."],
+  },
+  {
+    title: "Ledbim",
+    kind: "Kurumsal tanıtım sayfası",
+    summary: "Çalıştığım şirketin tanıtım sayfasını tasarladım ve geliştirdim.",
+    tech: ["React", "Next.js", "TypeScript"],
+    bullets: [],
   },
 ];
