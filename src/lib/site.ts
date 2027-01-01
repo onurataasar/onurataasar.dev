@@ -1,4 +1,5 @@
 export const SITE_URL = "https://www.onurata.com";
+export const INKDASH_URL = "https://inkdash.onurata.com";
 export const EMAIL = "onurataasar@gmail.com";
 
 export const routes = [
