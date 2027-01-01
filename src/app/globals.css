@@ -189,6 +189,8 @@
   .ridge-far { translate: 0 110px; }
   .ridge-mid { translate: 0 85px; }
   .ridge-near { translate: 0 55px; }
+}
+@media (min-width: 48.01rem) {
   .sun, .moon { translate: 130px 0; }
   .clouds { translate: 90px 0; }
 }
@@ -256,6 +258,7 @@
 .shot img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── YouTube shorts and film posters ─────────────────────── */
+.short-link:hover { color: var(--accent); }
 .short, .poster {
   display: block;
   overflow: hidden;
@@ -266,6 +269,46 @@
 .short { aspect-ratio: 9 / 16; }
 .poster { aspect-ratio: 2 / 3; }
 .short img, .poster img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Inkdash, in the app's own colours in both themes ───── */
+.inkdash {
+  --accent: #ff8fa3;
+  background: #2b0f19;
+  color: #f8e4e4;
+}
+.inkdash-button { background: #ff8fa3; color: #2b0f19; }
+.inkdash-button:hover { background: #e9f23a; }
+.inkdash .button-outline:hover { background: #f8e4e4; border-color: #f8e4e4; color: #2b0f19; }
+/* The focus letter stays on one spot; the rest of the word grows to either side. */
+.rsvp {
+  display: grid;
+  grid-template-columns: 2fr auto 3fr;
+  color: #ff8fa3;
+  font-size: clamp(2.6rem, 11vw, 8.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: pre;
+}
+.rsvp > :first-child { text-align: right; }
+.rsvp > :nth-child(2) { color: #e9f23a; }
+
+/* ── Promo card ─────────────────────────────────────────── */
+.promo {
+  position: fixed;
+  z-index: 30;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 1rem;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line), 0 1.25rem 3rem rgb(4 20 30 / 0.35);
+}
+.promo.inkdash { background: #2b0f19; color: #f8e4e4; }
 
 /* ── Vignettes: small scenes from the same coast ────────── */
 .vignette { display: block; width: 100%; border-radius: 1rem; }
@@ -316,9 +359,10 @@
   .lighthouse-beam { animation: sweep 7s ease-in-out infinite alternate; transform-origin: 236px 104px; }
   .projector-beam { animation: flicker 2.6s steps(6) infinite alternate; }
 
+  .promo { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
   .short, .poster { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .short:hover, a:hover > .poster { transform: translateY(-0.5rem) rotate(-1.2deg); }
-  .short:nth-child(even):hover { transform: translateY(-0.5rem) rotate(1.2deg); }
+  a:hover > :is(.short, .poster) { transform: translateY(-0.5rem) rotate(-1.2deg); }
+  a:nth-child(even):hover > .short { transform: translateY(-0.5rem) rotate(1.2deg); }
 
   .shot img { transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
   article:hover > .shot img, .shot:hover img { scale: 1.05; }

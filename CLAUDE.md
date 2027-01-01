@@ -38,7 +38,7 @@ Dates: blog uses `"YYYY-MM-DD"`, notes use `"DD.MM.YYYY"`. Always go through `sr
 
 ### Components
 
-Server components by default. Client components: `Navigation`, `ThemeToggle`, `ThemeProvider`, `CopyEmail`, `ErrorMessage`.
+Server components by default. Client components: `Navigation`, `ThemeToggle`, `ThemeProvider`, `CopyEmail`, `ErrorMessage`, `InkdashDemo`, `Promo`.
 
 ### Design
 
@@ -48,6 +48,8 @@ Server components by default. Client components: `Navigation`, `ThemeToggle`, `T
 - The hero fills exactly the first screen: copy on top, scene in the remaining height, boat always visible. Check at 1366x650 and 390x664 after any change.
 - Onur's voice and interests (ideas, automations, films) lead the home page; own projects (`ideas`) come before team work (`projects`). Keep Ledbim in the background: name it on the CV only.
 - Project screens in `src/assets/projects/` (3:2) are real web or desktop screens. No mobile screens; Onur doesn't build mobile apps.
+- The home page promotes Inkdash (right below the hero) and the YouTube channels. Shorts come from the channels' RSS (`src/lib/channels.ts`, cached 1 hour) with hand-picked ones as a fallback.
+- `Promo` is one small card, 12 seconds in, at most once per visit; each promo rests 30 days after it was shown. Keep it non-modal and never let it take focus.
 - Dark mode is class based (`next-themes`), follows the system until toggled.
 - Schibsted Grotesk for text, JetBrains Mono for code only. Keep the `latin-ext` subset: it carries ğ, ş, ı, İ.
 - `public/Onur-Ata-Asar-CV.pdf` is printed from `content/cv.html`; keep it in step with `src/lib/site.ts`.

@@ -6,6 +6,7 @@ import inkdash from "@/assets/projects/inkdash.webp";
 import lokman from "@/assets/projects/lokman.webp";
 import ordek from "@/assets/projects/ordek.webp";
 import lyricsguessr from "@/assets/projects/lyricsguessr.webp";
+import { INKDASH_URL } from "@/lib/site";
 
 export interface Project {
   title: string;
@@ -24,7 +25,7 @@ export const ideas: Project[] = [
     title: "Inkdash",
     kind: "Hızlı okuma için e-kitap okuyucu",
     summary:
-      "Gözün satırlarda gezinmiyor, kelimeler sana geliyor. EPUB, PDF ve TXT kitapları tek noktada, dakikada 100 ile 1000 kelime arasında bir hızla okutan masaüstü uygulaması.",
+      "Gözün satırlarda gezinmiyor, kelimeler sana geliyor. EPUB, PDF ve TXT kitapları tek noktada, dakikada 100 ile 1000 kelime arasında bir hızla okutan ücretsiz Windows uygulaması.",
     tech: ["TypeScript", "React", "Electron"],
     bullets: [
       "Zor cümlelerde yavaşlıyor, kolaylarda hızlanıyor; ortalama hız senin seçtiğin yerde kalıyor.",
@@ -33,7 +34,7 @@ export const ideas: Project[] = [
       "Oyun koluyla da okunuyor: tetiğe ne kadar basarsan kelimeler o kadar hızlı geliyor.",
     ],
     image: { src: inkdash, alt: "Inkdash'te Alice Harikalar Diyarında: büyük puntoyla tek kelime, altında metindeki yeri" },
-    link: { href: "https://github.com/onurataasar/inkdash", label: "GitHub'da Inkdash" },
+    link: { href: INKDASH_URL, label: "inkdash.onurata.com" },
   },
   {
     title: "LyricsGuessr",

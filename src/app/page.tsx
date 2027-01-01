@@ -1,17 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Bougainvillea } from "@/components/Bougainvillea";
+import { InkdashDemo } from "@/components/InkdashDemo";
 import { PostList } from "@/components/PostList";
 import { ProjectShot } from "@/components/ProjectShot";
 import { Scene } from "@/components/Scene";
 import { Vignette } from "@/components/Vignette";
-import { channels } from "@/lib/channels";
+import { getChannels, shortUrl } from "@/lib/channels";
 import { ideas, projects } from "@/lib/projects";
-import { about, EMAIL, interests, socials } from "@/lib/site";
+import { about, EMAIL, INKDASH_URL, interests, socials } from "@/lib/site";
 import { getLatest } from "@/lib/writing";
 
 export default async function Home() {
-  const latest = await getLatest(4);
+  const [latest, channels] = await Promise.all([getLatest(4), getChannels()]);
+  const game = ideas.find((p) => p.title === "LyricsGuessr")!;
   const work = projects.filter((p) => p.image).slice(0, 3);
 
   return (
@@ -38,6 +40,34 @@ export default async function Home() {
         </div>
       </section>
 
+      <section id="inkdash" className="inkdash">
+        <div className="wrap py-16 sm:py-24">
+          <InkdashDemo />
+          <div className="mt-12 grid items-end gap-x-20 gap-y-6 lg:grid-cols-2">
+            <h2 className="text-4xl sm:text-5xl">Yeni uygulamam Inkdash ile tanış</h2>
+            <div>
+              <p className="text-lg">
+                Kitabını kelime kelime, hep aynı noktada gösteren e-kitap okuyucu. EPUB, PDF ve TXT açıyor.
+                Windows için ücretsiz, hesap istemiyor.
+              </p>
+              <p className="mt-6 flex flex-wrap gap-3">
+                <a href={INKDASH_URL} target="_blank" rel="noopener noreferrer" className="button inkdash-button">
+                  Inkdash&apos;i keşfet
+                </a>
+                <a
+                  href={`${INKDASH_URL}/#download`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button button-outline"
+                >
+                  İndir
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="neyle-ugrasiyorum" className="wrap py-20 sm:py-28">
         <h2 className="reveal max-w-[18ch] text-[clamp(2.25rem,5.5vw,4.25rem)]">
           Bir fikrin en güzel hali, çalışan halidir.
@@ -58,61 +88,67 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="bg-soft py-20 sm:py-28">
+      <section id="youtube" className="bg-soft py-20 sm:py-28">
         <div className="wrap">
-          <h2 className="reveal text-4xl sm:text-5xl">Kendi fikirlerim</h2>
-          {ideas
-            .filter((p) => p.image)
-            .map((p) => (
-              <article
-                key={p.title}
-                className="reveal mt-12 grid items-center gap-8 lg:grid-cols-[3fr_2fr] lg:gap-14 lg:even:grid-cols-[2fr_3fr] lg:even:[&>.shot]:order-last"
-              >
-                <ProjectShot image={p.image!} sizes="(min-width: 64rem) 44rem, 92vw" />
-                <div>
-                  <h3 className="text-3xl sm:text-4xl">{p.title}</h3>
-                  <p className="mt-2 font-semibold text-accent">{p.kind}</p>
-                  <p className="mt-4 text-lg">{p.summary}</p>
-                  <a href={p.link!.href} target="_blank" rel="noopener noreferrer" className="text-link mt-5 inline-block">
-                    {p.link!.label}
-                  </a>
+          <div className="reveal max-w-3xl">
+            <h2 className="text-4xl sm:text-5xl">YouTube&apos;da iplik sökülüyor</h2>
+            <p className="mt-5 text-lg text-muted">
+              İki kanalda kısa animasyonlar yapıyorum. Biri örgüden, öbürü nakıştan.
+            </p>
+          </div>
+          <div className="mt-14 grid gap-x-14 gap-y-16 lg:grid-cols-2">
+            {channels.map((c) => (
+              <article key={c.name} className="channel reveal">
+                <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                  {c.shorts.map((s) => (
+                    <a
+                      key={s.id}
+                      href={shortUrl(s.id)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      lang={s.lang}
+                      className="short-link"
+                    >
+                      <span className="short">
+                        <Image
+                          src={s.image}
+                          alt=""
+                          width={540}
+                          height={960}
+                          sizes="(min-width: 64rem) 12rem, 30vw"
+                        />
+                      </span>
+                      <span className="mt-3 block text-base leading-snug font-semibold max-sm:text-sm">{s.title}</span>
+                    </a>
+                  ))}
                 </div>
+                <h3 className="mt-7 text-2xl sm:text-3xl">{c.name}</h3>
+                <p className="mt-2 text-lg text-muted">{c.text}</p>
+                <a
+                  href={`${c.href}?sub_confirmation=1`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button button-solid mt-5"
+                >
+                  Abone ol<span className="sr-only">: {c.name}</span>
+                </a>
               </article>
             ))}
+          </div>
         </div>
       </section>
 
       <section className="wrap py-20 sm:py-28">
-        <div className="reveal max-w-3xl">
-          <h2 className="text-4xl sm:text-5xl">YouTube&apos;da iplik sökülüyor</h2>
-          <p className="mt-5 text-lg text-muted">
-            İki kanalda kısa animasyonlar yapıyorum. Biri örgüden, öbürü nakıştan.
-          </p>
-        </div>
-        <div className="mt-14 grid gap-x-14 gap-y-16 lg:grid-cols-2">
-          {channels.map((c) => (
-            <article key={c.name} className="channel reveal">
-              <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                {c.shorts.map((s) => (
-                  <a
-                    key={s.id}
-                    href={`https://www.youtube.com/shorts/${s.id}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="short"
-                  >
-                    <Image src={s.image} alt={s.title} sizes="(min-width: 64rem) 12rem, 30vw" placeholder="blur" />
-                  </a>
-                ))}
-              </div>
-              <h3 className="mt-7 text-2xl sm:text-3xl">{c.name}</h3>
-              <p className="mt-2 text-lg text-muted">{c.text}</p>
-              <a href={c.href} target="_blank" rel="noopener noreferrer" className="text-link mt-4 inline-block">
-                {c.handle}
-              </a>
-            </article>
-          ))}
-        </div>
+        <article className="reveal grid items-center gap-8 lg:grid-cols-[3fr_2fr] lg:gap-14">
+          <ProjectShot image={game.image!} sizes="(min-width: 64rem) 44rem, 92vw" />
+          <div>
+            <h2 className="text-4xl sm:text-5xl">Şarkının devamını bilir misin?</h2>
+            <p className="mt-5 text-lg">{game.title}: {game.summary}</p>
+            <a href={game.link!.href} target="_blank" rel="noopener noreferrer" className="button button-outline mt-6">
+              Oyna
+            </a>
+          </div>
+        </article>
       </section>
 
       <section className="bg-soft py-20 sm:py-28">

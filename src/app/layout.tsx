@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/Footer";
+import { Promo } from "@/components/Promo";
 import { Navigation } from "@/components/Navigation";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { getChannels, shortUrl } from "@/lib/channels";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -39,7 +41,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [channel] = await getChannels();
+  const [short] = channel.shorts;
+
   return (
     <html lang="tr" suppressHydrationWarning>
       <body className={`${schibsted.variable} ${jetbrains.variable} flex min-h-svh flex-col overflow-x-clip font-sans antialiased`}>
@@ -52,6 +57,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <Promo
+            video={{ title: short.title, lang: short.lang, image: short.image, href: shortUrl(short.id), channel: channel.name }}
+          />
         </ThemeProvider>
         <Analytics />
       </body>
