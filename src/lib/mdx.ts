@@ -17,6 +17,8 @@ export async function getContentList(
   type: ContentType
 ): Promise<ContentMeta[]> {
   const contentDir = path.join(process.cwd(), "content", type);
+  // Git does not keep empty folders, so a section without posts has none.
+  if (!fs.existsSync(contentDir)) return [];
   const files = fs.readdirSync(contentDir);
 
   const contents = files

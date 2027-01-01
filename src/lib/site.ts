@@ -16,8 +16,8 @@ export const socials = [
 ];
 
 export const about = [
-  "Ağırlıklı olarak React, Next.js ve TypeScript ile çalışıyorum. Production ortamında kullanılan web uygulamalarını geliştiriyor ve sürdürüyorum. Ölçeklenebilir component yapıları kurmaya, karmaşık API entegrasyonlarını yönetmeye ve performanslı kullanıcı deneyimleri sunmaya odaklanıyorum.",
-  "Frontend tarafında sorumluluk almayı, backend ve tasarım ekipleriyle yakın çalışmayı seviyorum. Kod kalitesi, sürdürülebilir mimari ve uzun vadede kolay bakım yapılabilir projeler benim için her zaman öncelikli.",
+  "2022'de Ledbim'e stajyer olarak girdim. İlk işim, otellerdeki servis araçlarını takip eden Beagle'dı. Aynı yılın sonundan beri ekipte frontend geliştirici olarak çalışıyorum.",
+  "Zamanımın çoğu React, Next.js ve TypeScript ile geçiyor: birden çok projede kullanılan component kütüphaneleri, karmaşık API entegrasyonları ve hızlı açılması gereken sayfalar. Backend ve tasarım ekipleriyle yan yana çalışmayı, bir özelliği baştan sona üstlenmeyi seviyorum.",
 ];
 
 export const skills = [

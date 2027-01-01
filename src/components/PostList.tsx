@@ -8,7 +8,7 @@ export function PostList({ items, as: Heading = "h2" }: { items: Writing[]; as?:
       {items.map((item) => {
         const external = item.source === "Medium";
         return (
-          <li key={item.href}>
+          <li key={item.href} className="reveal">
             <Link
               href={item.href}
               target={external ? "_blank" : undefined}

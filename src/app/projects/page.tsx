@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectArt } from "@/components/ProjectArt";
+import { ProjectShot } from "@/components/ProjectShot";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -16,13 +16,13 @@ export default function ProjectsPage() {
       </p>
       <div className="mt-14">
         {projects.map((p) => (
-          <article key={p.title} className="grid gap-x-14 gap-y-8 border-t border-line py-12 lg:grid-cols-2">
+          <article key={p.title} className="reveal grid gap-x-14 gap-y-8 border-t border-line py-12 lg:grid-cols-2">
             <div>
               <h2 className="text-3xl sm:text-4xl">{p.title}</h2>
               <p className="mt-2 font-semibold text-accent">{p.kind}</p>
-              {p.art && (
+              {p.image && (
                 <div className="mt-8">
-                  <ProjectArt name={p.art} />
+                  <ProjectShot image={p.image} sizes="(min-width: 64rem) 36rem, 92vw" />
                 </div>
               )}
             </div>
@@ -36,6 +36,11 @@ export default function ProjectsPage() {
                 </ul>
               )}
               <p className="mt-6 font-medium">{p.tech.join(", ")}</p>
+              {p.link && (
+                <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="text-link mt-4 inline-block">
+                  {p.link.label}
+                </a>
+              )}
             </div>
           </article>
         ))}

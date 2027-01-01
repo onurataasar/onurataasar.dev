@@ -12,7 +12,7 @@ export default function ContactPage() {
     <div className="wrap pt-10 pb-24">
       <h1 className="text-5xl sm:text-6xl">Konuşalım</h1>
       <p className="mt-5 max-w-2xl text-xl text-muted">
-        Freelance ve tam zamanlı fırsatlara açığım. Antalya&apos;dan ya da uzaktan çalışabilirim.
+        Bir proje, bir fikir ya da yazılarımdan biri hakkında konuşmak istersen bana yaz.
       </p>
       <p className="mt-12 text-[clamp(1.35rem,5.5vw,3.5rem)] font-bold tracking-tight">{EMAIL}</p>
       <div className="mt-6 flex flex-wrap gap-3">

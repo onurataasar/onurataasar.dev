@@ -20,7 +20,17 @@ export default async function BlogPage() {
         </Link>
         .
       </p>
-      <PostList items={posts} />
+      {posts.length > 0 ? (
+        <PostList items={posts} />
+      ) : (
+        <p>
+          Yazılar şu an yüklenemedi. Hepsi{" "}
+          <a href="https://medium.com/@onurataasar" target="_blank" rel="noopener noreferrer" className="text-link">
+            Medium profilimde
+          </a>
+          .
+        </p>
+      )}
     </div>
   );
 }
