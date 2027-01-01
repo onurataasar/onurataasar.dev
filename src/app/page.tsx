@@ -96,9 +96,9 @@ export default async function Home() {
               İki kanalda kısa animasyonlar yapıyorum. Biri örgüden, öbürü nakıştan.
             </p>
           </div>
-          <div className="mt-14 grid gap-x-14 gap-y-16 lg:grid-cols-2">
+          <div className="mt-14 grid gap-x-14 gap-y-16 lg:grid-cols-2 lg:gap-y-0">
             {channels.map((c) => (
-              <article key={c.name} className="channel reveal">
+              <article key={c.name} className="channel reveal lg:row-span-4 lg:grid lg:grid-rows-subgrid">
                 <div className="grid grid-cols-3 gap-3 sm:gap-4">
                   {c.shorts.map((s) => (
                     <a
@@ -128,7 +128,7 @@ export default async function Home() {
                   href={`${c.href}?sub_confirmation=1`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="button button-solid mt-5"
+                  className="button button-solid mt-5 justify-self-start"
                 >
                   Abone ol<span className="sr-only">: {c.name}</span>
                 </a>

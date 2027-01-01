@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 const text =
   "Gözlerin burada dursun, kelimeler sana gelsin. Inkdash kitapları böyle okutuyor. Hızını sen seçiyorsun, gerisi akıyor.";
-const words = text.split(" ");
+// The name closes the run, so the demo rests on it instead of a stray last word.
+const words = [...text.split(" "), "Inkdash"];
 
 /** Index of the letter the eye rests on. */
 const focusIndex = (word: string) => {
