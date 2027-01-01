@@ -36,12 +36,13 @@ export const interests = [
 ] as const;
 
 export const about = [
-  "Stajyer olarak başladığım ekipte bugün team lead'im. Frontend ile yola çıktım, artık backend de yapıyorum.",
+  "Stajyer olarak başladığım ekipte bugün team lead'im. Frontend ile yola çıktım, artık C# ve .NET ile backend de yapıyorum.",
   "Eczanelerin ilaç alışverişinden otel transferlerine kadar, insanların işini her gün üzerinde yürüttüğü web uygulamalarında çalıştım. Bir özelliği baştan sona üstlenmeyi seviyorum.",
 ];
 
 export const skills = [
   { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS"] },
+  { label: "Backend", items: ["C#", ".NET", "Entity Framework Core", "SQL Server", "Mikroservis mimarisi"] },
   { label: "State ve veri", items: ["Redux Toolkit", "Context API", "React Query", "Axios", "REST API"] },
   { label: "Stil", items: ["Tailwind CSS", "Styled Components", "Sass", "Framer Motion", "Material UI"] },
   { label: "Test ve DevOps", items: ["Playwright", "Jest", "Azure Pipelines", "Sentry", "Vercel"] },
@@ -54,7 +55,7 @@ export const experiences = [
     company: "Ledbim",
     period: "Nisan 2026 – bugün",
     location: "Antalya",
-    bullets: ["Yazılım ekibine liderlik ediyorum.", "Frontend'in yanında backend de geliştiriyorum."],
+    bullets: ["Yazılım ekibine liderlik ediyorum.", "Frontend'in yanında C# ve .NET ile backend de geliştiriyorum."],
   },
   {
     role: "Frontend Developer",
