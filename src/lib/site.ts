@@ -3,6 +3,7 @@ export const EMAIL = "onurataasar@gmail.com";
 
 export const routes = [
   { href: "/projects", label: "Projeler" },
+  { href: "/filmler", label: "Filmler" },
   { href: "/blog", label: "Yazılar" },
   { href: "/notes", label: "Notlar" },
   { href: "/cv", label: "CV" },
@@ -49,9 +50,16 @@ export const skills = [
 
 export const experiences = [
   {
-    role: "Frontend Developer, bugün Team Lead",
+    role: "Team Lead",
     company: "Ledbim",
-    period: "Aralık 2022 – bugün",
+    period: "Nisan 2026 – bugün",
+    location: "Antalya",
+    bullets: ["Yazılım ekibine liderlik ediyorum.", "Frontend'in yanında backend de geliştiriyorum."],
+  },
+  {
+    role: "Frontend Developer",
+    company: "Ledbim",
+    period: "Aralık 2022 – Nisan 2026",
     location: "Antalya",
     bullets: [
       "Birden çok iç araçta ve müşteriye açık uygulamada kullanılan, ölçeklenebilir React component kütüphaneleri tasarladım ve geliştirdim.",

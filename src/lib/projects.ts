@@ -4,6 +4,7 @@ import crystalAligner from "@/assets/projects/crystal-aligner.webp";
 import farmaborsa from "@/assets/projects/farmaborsa.webp";
 import inkdash from "@/assets/projects/inkdash.webp";
 import lokman from "@/assets/projects/lokman.webp";
+import ordek from "@/assets/projects/ordek.webp";
 import lyricsguessr from "@/assets/projects/lyricsguessr.webp";
 
 export interface Project {
@@ -82,6 +83,7 @@ export const projects: Project[] = [
       "API sözleşmelerini ve veri modellerini backend geliştiricilerle birlikte tanımladım.",
       "Frontend mimari kalıplarını izleyerek kodun bakımını kolay tuttum.",
     ],
+    image: { src: ordek, alt: "Ördek yönetim panelinin ana ekranı, rakamlar gizlenmiş" },
   },
   {
     title: "Lokman E-Ticaret",

@@ -23,6 +23,7 @@ No test framework is configured.
 - `/blog` — Blog listing combining local MDX posts and Medium RSS feed posts
 - `/blog/local/[slug]` — Local blog post (from `content/blog/*.mdx`)
 - `/blog/medium/[slug]` — Medium blog post (fetched via RSS, HTML sanitized with DOMPurify)
+- `/filmler` — Favourites and latest diary entries from Letterboxd (`src/lib/letterboxd.ts`; RSS cached 1 hour, favourites kept by hand)
 - `/projects`, `/cv`, `/iletisim` — Projects, CV and contact; their content lives in `src/lib/projects.ts` and `src/lib/site.ts`
 - `/notes` — Developer notes listing
 - `/notes/[slug]` — Individual note (from `content/notes/*.mdx`)
@@ -49,6 +50,8 @@ Server components by default. Client components: `Navigation`, `ThemeToggle`, `T
 - Project screens in `src/assets/projects/` (3:2) are real web or desktop screens. No mobile screens; Onur doesn't build mobile apps.
 - Dark mode is class based (`next-themes`), follows the system until toggled.
 - Schibsted Grotesk for text, JetBrains Mono for code only. Keep the `latin-ext` subset: it carries ğ, ş, ı, İ.
+- `public/Onur-Ata-Asar-CV.pdf` is printed from `content/cv.html`; keep it in step with `src/lib/site.ts`.
+- Blank out real business figures in screenshots of admin panels.
 - `public/og.png` is a screenshot of the hero; retake it if the scene changes.
 - UI copy is Turkish. Don't add project metrics that Onur hasn't confirmed.
 

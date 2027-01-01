@@ -255,6 +255,18 @@
 }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
 
+/* ── YouTube shorts and film posters ─────────────────────── */
+.short, .poster {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--soft);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.short { aspect-ratio: 9 / 16; }
+.poster { aspect-ratio: 2 / 3; }
+.short img, .poster img { width: 100%; height: 100%; object-fit: cover; }
+
 /* ── Vignettes: small scenes from the same coast ────────── */
 .vignette { display: block; width: 100%; border-radius: 1rem; }
 .vg-sky { fill: var(--sky-top); }
@@ -303,6 +315,10 @@
   .kite { animation: kite 5s ease-in-out infinite alternate; transform-origin: 90px 290px; }
   .lighthouse-beam { animation: sweep 7s ease-in-out infinite alternate; transform-origin: 236px 104px; }
   .projector-beam { animation: flicker 2.6s steps(6) infinite alternate; }
+
+  .short, .poster { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .short:hover, a:hover > .poster { transform: translateY(-0.5rem) rotate(-1.2deg); }
+  .short:nth-child(even):hover { transform: translateY(-0.5rem) rotate(1.2deg); }
 
   .shot img { transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
   article:hover > .shot img, .shot:hover img { scale: 1.05; }
